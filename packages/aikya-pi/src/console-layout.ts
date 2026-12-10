@@ -50,7 +50,7 @@ export class ForgeWorkbench extends Container {
     if(!wide){this.#offset=0;return this.#style(left,width);}
     let right=this.#sidebar(side);
     if(rows){
-      const top=right.slice(0,Math.max(0,rows-1));
+      const top=right.slice(0,-1).slice(0,Math.max(0,rows-1));
       right=[...top,...Array<string>(Math.max(0,rows-1-top.length)).fill(''),right.at(-1)??''];
     }
     const height=Math.max(left.length,right.length);

@@ -1,5 +1,10 @@
 # First stable release execution plan
 
+Status: historical 0.2.0 execution record, including the owner-authorized
+publication on 2026-12-03. The 0.2.0 commands below refer to an isolated checkout
+of `61b90c01aeb65208d9137c6c4998452ed6f43cb9`; they are not commands for the
+current 0.2.1 source tree. Consult the current VERSION and README for new releases.
+
 **Goal:** Publish Aikya Forge v0.2.0 with genuine reviewed provider evidence, verified native assets and working public installers.
 
 **Architecture:** Preserve the existing separation between technical integration and publication readiness. Capture real trials against the exact packaged runtime, commit reviewed evidence through develop and publish from main using the existing Forge workflow.

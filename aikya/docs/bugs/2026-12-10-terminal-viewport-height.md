@@ -22,6 +22,8 @@ the editor, preventing the input/footer from staying at the bottom.
 - The sidebar starts at the top of the visible viewport and retains its actions at
   the bottom. Short windows clip intermediate sidebar content rather than pushing
   the entire application beyond the terminal height.
+- Exclude the action row from the sidebar's upper content before padding, so the
+  bottom controls appear once and every rendered control is clickable.
 - Long transcript history is preserved, rather than sliced away to fill the screen.
 - Pointer coordinates skip inserted space/context and use the SDK's absolute mouse
   targets, preserving editor and sidebar interactions after resize.

@@ -108,6 +108,7 @@ test('workbench fills a tall terminal while keeping the header at the top and in
   assert.match(screen[0],/Aikya Forge.*Flow/);
   assert.match(screen[78],/prompt\x1b_pi:c\x07/);
   assert.match(screen[79],/footer.*\[Settings\]/);
+  assert.equal(screen.filter(row=>row.includes('[Settings] [Flow] [Stop]')).length,1,'Sidebar actions must be rendered only once');
   workbench.handleMouse({type:'click',button:'left',x:103,y:79,screenX:103,screenY:79,width:120,height:80,shift:false,alt:false,ctrl:false});
   assert.deepEqual(actions,['stop']);
   rows=24;screen=workbench.render(120);
@@ -115,6 +116,7 @@ test('workbench fills a tall terminal while keeping the header at the top and in
   assert.match(screen[0],/Aikya Forge.*Flow/);
   assert.match(screen[22],/prompt\x1b_pi:c\x07/);
   assert.match(screen[23],/footer.*\[Settings\]/);
+  assert.equal(screen.filter(row=>row.includes('[Settings] [Flow] [Stop]')).length,1);
 });
 
 test('viewport padding preserves editor mouse coordinates and compact or hidden sidebar layouts',()=>{

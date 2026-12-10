@@ -1,21 +1,29 @@
 # Forge 0.2.0 external trial handoff
 
-Status: candidate prepared; real-provider and human visual acceptance are pending.
-This guide does not certify the external trials or authorize publication.
+Status: historical candidate handoff prepared on 2026-11-26. v0.2.0 was published
+on 2026-12-03 with an explicitly authorized exception; real-provider and human
+visual acceptance remain pending. This guide preserves that snapshot and does not
+certify the external trials. Its 0.2.0 commands apply only to an isolated checkout
+of commit `61b90c01aeb65208d9137c6c4998452ed6f43cb9`, not the current 0.2.1 tree.
+Use the current README and VERSION for the release now being prepared.
 
 ## Candidate identity and availability
 
-- Version: 0.2.0; expected future tag: v0.2.0.
+- Version: 0.2.0; published tag: v0.2.0.
 - Successful main preparation: [run 45670440963](https://github.com/jlema0590/aikya-forge/actions/runs/45670440963).
 - Prepared source commit: `61b90c01aeb65208d9137c6c4998452ed6f43cb9`.
 - Packaged-runtime fingerprint: `94d041b3571f2d5d8c51445613cd2cb898ebd77cd19d330d20743c923e703dbe`.
 - Universal candidate: [forge-reviewed-release artifact](https://github.com/jlema0590/aikya-forge/actions/runs/45670440963/artifacts/15063386910), approximately 1.70 GB compressed; API expiry observed as 2026-12-25 21:07 UTC. Recheck availability before transfer.
 - Seven targets: macOS Intel/ARM, Windows x64/ARM, Linux GNU x64/ARM and Linux musl x64. Verification, each native job and assembly succeeded; publish and Pages were skipped.
 
-These are GitHub Actions candidate artifacts, not a published stable release.
+These links identify the original GitHub Actions candidate artifacts. The same
+native assets were subsequently published in stable release v0.2.0.
 Repository access may require GitHub authentication. No provider credentials are
-needed to download or install them. Documentation/changelog-only changes do not
-alter this runtime fingerprint; recheck it before accepting observations.
+needed to download or install them. Changes restricted to CHANGELOG.md or records
+under aikya/docs/ do not alter this runtime fingerprint. Packaged documentation,
+including README.md, README.es.md, docs/AGENT_LOOP.md and docs/SECURITY_CONTROLS.md,
+is part of the fingerprint. Recompute after any documentation change and repeat
+trials if the identity differs.
 
 ## Download the prepared candidate
 
@@ -91,7 +99,11 @@ On Windows use the corresponding bin/aikya.exe path. Repeat with trial-02 and
 trial-03 and distinct output names. Keep exports unchanged, including
 provider_verified=false; human review establishes real provider provenance.
 
-## Return the reviewed evidence and publish
+## Historical evidence and publication procedure
+
+The following steps preserve the originally planned acceptance process for the
+0.2.0 snapshot. Publication has already occurred under the recorded owner exception.
+Do not run the 0.2.0 validation commands against the current source checkout.
 
 Only after genuine independent review, copy the observations into the source
 repository's aikya/docs/validation/ and complete forge-provider-acceptance.json
