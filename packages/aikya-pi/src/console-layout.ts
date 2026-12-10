@@ -9,11 +9,14 @@ export class ForgeWorkbench extends Container {
   #height=0;#wide=false;#agentsRow=-1;#action?: (action:'settings'|'flow'|'stop'|'agents')=>void;
   #appearance?:()=>ConsoleSettings;
   #compactSidebar?: (width:number)=>string[];
-  constructor(body:Container,sidebar:(width:number)=>string[],enabled:()=>boolean,appearance?:()=>ConsoleSettings,action?:(action:'settings'|'flow'|'stop'|'agents')=>void,compactSidebar?:(width:number)=>string[]) {
+  #viewportRows?:()=>number;
+  #insertedRows=0;#insertAt=0;#bodyHeight=0;
+  constructor(body:Container,sidebar:(width:number)=>string[],enabled:()=>boolean,appearance?:()=>ConsoleSettings,action?:(action:'settings'|'flow'|'stop'|'agents')=>void,compactSidebar?:(width:number)=>string[],viewportRows?:()=>number) {
     super();this.#body=body;this.#sidebar=sidebar;this.#enabled=enabled;
     this.#appearance=appearance;
     this.#action=action;
     this.#compactSidebar=compactSidebar;
+    this.#viewportRows=viewportRows;
   }
   originalChildren(){return this.#body.children;}
   #style(lines:string[],width:number) {
@@ -34,11 +37,23 @@ export class ForgeWorkbench extends Container {
     this.#wide=wide;
     const side=wide?Math.min(42,Math.floor(width*.32)):0;
     this.#left=wide?width-side-3:width;
-    const left=this.#body.render(Math.max(1,this.#left));
+    const bodyWidth=Math.max(1,this.#left),left=this.#body.render(bodyWidth);
+    const summary=enabled&&!wide?(this.#compactSidebar?.(width)??this.#sidebar(width).filter(Boolean).slice(0,3)):[];
+    const rows=Math.max(0,Math.floor(this.#viewportRows?.()??0));
+    this.#bodyHeight=left.length;
+    const padding=Math.max(0,rows-summary.length-left.length);
+    this.#insertedRows=padding+summary.length;
+    this.#insertAt=this.#insertedRows?(this.#body.children[0]?.render(bodyWidth).length??0):0;
+    // Keep the document at the top and the editor/footer below the flexible space.
+    if(this.#insertedRows)left.splice(this.#insertAt,0,...Array<string>(padding).fill(''),...summary.map(s=>truncateToWidth(s,width,'…')));
     if(!enabled){this.#offset=0;return this.#style(left,width);}
-    if(!wide){this.#offset=0;const summary=this.#compactSidebar?.(width)??this.#sidebar(width).filter(Boolean).slice(0,3);
-      return this.#style([...left,...summary.map(s=>truncateToWidth(s,width,'…'))],width);}
-    const right=this.#sidebar(side),height=Math.max(left.length,right.length);
+    if(!wide){this.#offset=0;return this.#style(left,width);}
+    let right=this.#sidebar(side);
+    if(rows){
+      const top=right.slice(0,Math.max(0,rows-1));
+      right=[...top,...Array<string>(Math.max(0,rows-1-top.length)).fill(''),right.at(-1)??''];
+    }
+    const height=Math.max(left.length,right.length);
     const agents=right.findIndex(row=>/^\[[+-]\] Agents(?:\s|$)/.test(stripTerminalSequences(row)));
     if(agents>=0)this.#agentsRow=height-right.length+agents;
     this.#height=height;
@@ -60,8 +75,10 @@ export class ForgeWorkbench extends Container {
       return {handled:true as const,target:{component:this,originX:0,originY:0,width:event.width,height:event.height}};
     }
     if(event.x>=this.#left||event.y<this.#offset)return;
-    const result=this.#body.handleMouse({...event,y:event.y-this.#offset,width:this.#left,height:event.height-this.#offset});
-    if(result)result.target.originY+=this.#offset;
-    return result;
+    const y=event.y-this.#offset;
+    if(this.#insertedRows&&y>=this.#insertAt&&y<this.#insertAt+this.#insertedRows)return;
+    const paddingBefore=y>=this.#insertAt+this.#insertedRows?this.#insertedRows:0;
+    // The SDK derives absolute target coordinates from screenY and the adjusted y.
+    return this.#body.handleMouse({...event,y:y-paddingBefore,width:this.#left,height:this.#bodyHeight});
   }
 }

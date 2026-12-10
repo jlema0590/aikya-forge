@@ -112,7 +112,7 @@ export function registerConsole(pi:ExtensionAPI,root:string,python:string|undefi
         if(!context)return;const ctx=context;
         void (action==='stop'&&task?task({action:'stop-run'},ctx):show(ctx,action==='flow'?'Flow':undefined))
           .catch(()=>ctx.ui.notify('Control did not confirm completion; inspect flow status','warning'));
-      },width=>renderCompactSidebar(snapshot(),width).map(line=>context?.ui.theme.fg('muted',line)??line));
+      },width=>renderCompactSidebar(snapshot(),width).map(line=>context?.ui.theme.fg('muted',line)??line),()=>target.terminal.rows);
     target.children.splice(0,target.children.length,workbench);
   }};
 }

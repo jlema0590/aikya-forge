@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {Container,visibleWidth} from '@earendil-works/pi-tui';
+import {Container,visibleWidth,type TuiMouseEvent} from '@earendil-works/pi-tui';
 const sidebar=await import('../src/console-sidebar.ts').catch(()=>null);
 const layout=await import('../src/console-layout.ts').catch(()=>null);
 
@@ -92,4 +92,66 @@ test('clicking Agents toggles only its submenu and cannot reach chat or flow con
   const result=workbench.handleMouse({type:'click',button:'left',x:90,y,screenX:90,screenY:y,width:120,height:rows.length,shift:false,alt:false,ctrl:false});
   assert.equal(result?.handled,true);assert.deepEqual(actions,['agents']);
   assert.doesNotMatch(workbench.render(120).join('\n'),/Claude|Codex/);
+});
+
+test('workbench fills a tall terminal while keeping the header at the top and input and controls at the bottom',()=>{
+  assert.ok(layout);
+  const body=new Container();
+  body.addChild({render:()=>['Aikya Forge'],invalidate:()=>{}});
+  body.addChild({render:()=>['prompt\x1b_pi:c\x07','footer'],invalidate:()=>{}});
+  let rows=80;
+  const actions:string[]=[];
+  const workbench=new layout.ForgeWorkbench(body,()=>['Flow','[-] Agents (F3)','Claude','[Settings] [Flow] [Stop]'],()=>true,
+    undefined,action=>actions.push(action),undefined,()=>rows);
+  let screen=workbench.render(120);
+  assert.equal(screen.length,80,'The application must use the terminal height, not just its content height');
+  assert.match(screen[0],/Aikya Forge.*Flow/);
+  assert.match(screen[78],/prompt\x1b_pi:c\x07/);
+  assert.match(screen[79],/footer.*\[Settings\]/);
+  workbench.handleMouse({type:'click',button:'left',x:103,y:79,screenX:103,screenY:79,width:120,height:80,shift:false,alt:false,ctrl:false});
+  assert.deepEqual(actions,['stop']);
+  rows=24;screen=workbench.render(120);
+  assert.equal(screen.length,24);
+  assert.match(screen[0],/Aikya Forge.*Flow/);
+  assert.match(screen[22],/prompt\x1b_pi:c\x07/);
+  assert.match(screen[23],/footer.*\[Settings\]/);
+});
+
+test('viewport padding preserves editor mouse coordinates and compact or hidden sidebar layouts',()=>{
+  assert.ok(layout);
+  const body=new Container(),clicks:number[]=[];
+  body.addChild({render:()=>['header'],invalidate:()=>{}});
+  const editor={render:()=>['prompt','footer'],invalidate:()=>{},handleMouse:(event:TuiMouseEvent)=>{
+    clicks.push(event.y);return {handled:true as const};
+  }};
+  body.addChild(editor);
+  let enabled=true;
+  const workbench=new layout.ForgeWorkbench(body,()=>['Flow','[Settings] [Flow] [Stop]'],()=>enabled,
+    undefined,undefined,()=>['Project: app','compact context'],()=>60);
+  const screen=workbench.render(60);
+  assert.equal(screen.length,60);
+  assert.match(screen[0],/^header/);
+  assert.equal(screen[56],'Project: app');assert.equal(screen[57],'compact context');
+  assert.equal(screen[58],'prompt');assert.equal(screen[59],'footer');
+  const hit=workbench.handleMouse({type:'click',button:'left',x:1,y:58,screenX:1,screenY:58,width:60,height:60,shift:false,alt:false,ctrl:false});
+  assert.deepEqual(clicks,[0]);assert.equal(hit?.target.originY,58);
+  workbench.handleMouse({type:'click',button:'left',x:1,y:20,screenX:1,screenY:20,width:60,height:60,shift:false,alt:false,ctrl:false});
+  assert.deepEqual(clicks,[0],'Blank viewport space must not forward clicks into the editor');
+  enabled=false;const hidden=workbench.render(60);
+  assert.equal(hidden.length,60);assert.equal(hidden[58],'prompt');assert.equal(hidden[59],'footer');
+});
+
+test('long transcripts retain history while sidebar status and actions stay in the visible viewport',()=>{
+  assert.ok(layout);
+  const body=new Container();
+  body.addChild({render:()=>Array.from({length:100},(_,i)=>'message '+i),invalidate:()=>{}});
+  body.addChild({render:()=>['prompt','footer'],invalidate:()=>{}});
+  const workbench=new layout.ForgeWorkbench(body,()=>['Flow','[-] Agents (F3)','Claude','[Settings] [Flow] [Stop]'],()=>true,
+    undefined,undefined,undefined,()=>24);
+  const screen=workbench.render(120);
+  assert.equal(screen.length,102,'Existing transcript history must be preserved');
+  assert.match(screen[0],/^message 0/);
+  assert.match(screen[78],/message 78.*Flow/);
+  assert.match(screen[100],/^prompt/);assert.match(screen[101],/footer.*\[Settings\]/);
+  assert.ok(screen.every(row=>visibleWidth(row)<=120));
 });

@@ -6,21 +6,24 @@
 
 Aikya Forge combina un núcleo Python y una terminal interactiva basada en Pi.
 Incorpora los comandos, las plantillas y los controles de Aikya en un repositorio
-con versionado independiente. Su versión de desarrollo actual es **0.2.0**.
+con versionado independiente. Este código prepara la versión **0.2.1**; la
+[última release publicada](https://github.com/jlema0590/aikya-forge/releases/latest)
+está disponible con instaladores nativos.
 
 La aceptación de la instalación y la terminal se registra por plataforma en el
 [informe de validación](aikya/docs/validation/2026-11-19-interactive-acceptance.md). Las pruebas
-con proveedores reales constituyen una condición separada de publicación. El código
-disponible no implica una release ni un instalador corto publicado.
+con proveedores reales siguen pendientes y se distinguen de las comprobaciones
+técnicas. Las releases manuales autorizadas por el propietario indican esa limitación;
+la publicación automática sigue exigiendo la evidencia revisada de proveedores.
 
 ## Instalar con un comando
 
 El instalador nativo incluye Python, Node y la terminal Pi. El usuario final no
 necesita clonar el repositorio ni instalar esos entornos por separado.
 
-**Publicación pendiente:** estos comandos públicos requieren una release estable
-de Forge y sus páginas de instalación verificadas. Aún no hay una release estable
-publicada. Mientras tanto, utiliza el [inicio desde código](#inicio-rápido-desde-el-código).
+Los instaladores públicos están disponibles en la página de instalación verificada.
+Instalan la versión seleccionada por la release estable publicada. Para actualizar
+una instalación existente tras una nueva release, utiliza `aikya-manage update --yes`.
 
 macOS / Linux:
 
@@ -185,7 +188,7 @@ Genera instaladores shell/PowerShell vinculados a sumas de comprobación y permi
 instalación/actualización explícitas, rollback conservado y desinstalación conservadora.
 
 ```sh
-python scripts/ci/build_terminal_bundle.py --version 0.2.0 --output ../forge-native-0.2.0 --fetch-components
+python scripts/ci/build_terminal_bundle.py --version 0.2.1 --output ../forge-native-0.2.1 --fetch-components
 ```
 
 El directorio de salida debe ser nuevo. La construcción descarga componentes públicos
@@ -239,7 +242,7 @@ examples/             Perfiles y documentación de ejemplo
 
 ## Versionado y compatibilidad
 
-`VERSION` y el paquete Pi están en **0.2.0**, tras la importación inicial 0.1.0. Las siguientes versiones de Forge
+`VERSION` y el paquete Pi están en **0.2.1**, tras la importación inicial 0.1.0. Las siguientes versiones de Forge
 seguirán versionado semántico independiente. El [changelog](CHANGELOG.md) registra
 los cambios de Forge; el [histórico heredado](aikya/docs/history/harness-CHANGELOG.md)
 conserva los cambios del Harness.
@@ -258,7 +261,7 @@ sin esa evidencia, la publicación y Pages siguen bloqueados. La ejecución manu
 `publish=false` prepara artefactos; `publish=true` solicita publicar desde main y
 rechaza una nueva release sin la evidencia requerida. Las versiones publicadas se
 conservan; los reintentos pueden recuperar Pages desde sus archivos originales.
-Consulta la [guía de releases y Pages](aikya/docs/deployment/automatic-releases.md). Este cambio no publica una release estable ni la URL de Pages. El
+Consulta la [guía de releases y Pages](aikya/docs/deployment/automatic-releases.md). Las releases públicas y la página de instalación están disponibles; las publicaciones manuales autorizadas indican en sus notas cualquier aceptación pendiente de proveedores. El
 [índice documental](aikya/docs/indice.md) conserva planes y evidencias anteriores;
 las referencias a v7/v8 de los registros históricos describen aquellas versiones.
 

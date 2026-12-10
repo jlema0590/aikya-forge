@@ -6,6 +6,24 @@ The inherited Harness v7/v8 changelog remains in
 
 ## Unreleased
 
+## v0.2.1 — 2026-12-10
+
+- Fill the live terminal viewport instead of sizing the Forge workbench only to its
+  contents. Keep the document at the top, input/footer at the bottom and sidebar
+  controls anchored while resizing; retain full transcript history.
+- Place compact project/agent context above the editor and preserve mouse target
+  coordinates across flexible blank space, narrow windows and hidden sidebars.
+- Add viewport, resize, transcript and input/control regression coverage. Verify
+  the source UI in an actual POSIX PTY at tall, short and compact dimensions.
+- Refresh English and Spanish installation documentation for the published Forge
+  distribution and retain explicit disclosure of pending real-provider acceptance.
+
+## v0.2.0 — 2026-12-03
+
+- Prepare a current-runtime external acceptance packet and document the exact
+  successful main preparation artifacts, isolated trial installation and remaining
+  publication requirements. Keep provider acceptance pending until real review.
+
 - Preserve the memory lease when the pinned Pi SDK binds UI extensions again for
   the same session. Renew the existing owner instead of briefly retiring its
   observer; keep final shutdown and other-session ownership checks intact.
@@ -98,8 +116,6 @@ The inherited Harness v7/v8 changelog remains in
 - Share the new preference with `/aikya-theme`, retain readable light backgrounds
   and the selected theme when changing text style; keep font family/size host-owned.
 - Extend actual PTY acceptance to the provider catalog and settings/style flow.
-
-## v0.2.0 — 2026-11-18
 
 - Include reviewed fd 10.5.2/ripgrep 15.2.0 binaries and licenses for offline native
   autocomplete/search; verify their origin, architecture, hashes and real versions.
