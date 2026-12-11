@@ -1,5 +1,18 @@
 # Document index
 
+- [bugs/2026-12-11-pr14-published-source-identity.md](bugs/2026-12-11-pr14-published-source-identity.md)
+- [plan/2026-12-11-pr14-source-identity.md](plan/2026-12-11-pr14-source-identity.md)
+
+- [bugs/2026-12-10-terminal-viewport-height.md](bugs/2026-12-10-terminal-viewport-height.md)
+
+- [validation/2026-12-03-first-release-exception.md](validation/2026-12-03-first-release-exception.md)
+
+- [validation/2026-11-26-first-stable-release-preparation.md](validation/2026-11-26-first-stable-release-preparation.md)
+
+- [deployment/forge-0.2.0-external-trials.md](deployment/forge-0.2.0-external-trials.md)
+
+- [plan/2026-11-25-first-stable-release.md](plan/2026-11-25-first-stable-release.md)
+
 - [plan/2026-11-24-pr9-ci-reliability.md](plan/2026-11-24-pr9-ci-reliability.md)
 
 - [bugs/2026-11-24-pr-publication-readiness.md](bugs/2026-11-24-pr-publication-readiness.md)

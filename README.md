@@ -6,21 +6,24 @@
 
 Aikya Forge combines a Python core with an interactive Pi terminal. It carries forward
 Aikya's command adapters, templates and engineering controls into an independently
-versioned repository. The current development version is **0.2.0**.
+versioned repository. This checkout targets **0.2.2**; the
+[latest published release](https://github.com/jlema0590/aikya-forge/releases/latest)
+is available with native installers.
 
 Native installation and terminal acceptance are tracked per platform in the
 [validation report](aikya/docs/validation/2026-11-19-interactive-acceptance.md). Real-provider
-acceptance is a separate release gate. Source availability does not mean a public
-release or short installer is published.
+acceptance remains pending and is separate from the technical checks. Owner-authorized
+manual releases disclose that limitation; automated publication still requires the
+reviewed provider evidence.
 
 ## Install with one command
 
 The native installer bundles Python, Node and the Pi terminal. End users do not
 need to clone the repository or install those runtimes separately.
 
-**Publication pending:** these public commands require a stable Forge release and
-its verified installation Pages. No stable release is published yet. Use the
-[source quick start](#quick-start-from-source) until that release is available.
+The public installers are available through the verified installation site.
+They install the version selected by its published stable release; use
+`aikya-manage update --yes` to update an existing installation after a new release.
 
 macOS / Linux:
 
@@ -183,7 +186,7 @@ It generates checksum-bound shell/PowerShell entry scripts and
 supports explicit install/update, retained rollback and conservative uninstall.
 
 ```sh
-python scripts/ci/build_terminal_bundle.py --version 0.2.0 --output ../forge-native-0.2.0 --fetch-components
+python scripts/ci/build_terminal_bundle.py --version 0.2.2 --output ../forge-native-0.2.2 --fetch-components
 ```
 
 The output directory must be new. Building downloads pinned public components and
@@ -236,7 +239,7 @@ examples/             Example profiles and generated documentation
 
 ## Versioning and compatibility
 
-`VERSION` and the Pi package are **0.2.0**, following the initial 0.1.0 import. Future Forge releases use independent
+`VERSION` and the Pi package are **0.2.2**, following the initial 0.1.0 import. Future Forge releases use independent
 semantic versioning. The [changelog](CHANGELOG.md) records Forge changes; the
 [inherited changelog](aikya/docs/history/harness-CHANGELOG.md) preserves Harness history.
 
@@ -253,7 +256,7 @@ evidence and all release checks passed; pending evidence leaves publication and
 Pages blocked. Manual `publish=false` prepares artifacts; `publish=true` requests
 publication on main and refuses a new release without that evidence. Published versions
 are preserved; retries can restore Pages from their original assets. See the
-[release and Pages guide](aikya/docs/deployment/automatic-releases.md). No stable release or Pages URL is published by this change. The [documentation index](aikya/docs/indice.md) preserves previous plans
+[release and Pages guide](aikya/docs/deployment/automatic-releases.md). Public releases and their installer site are available; explicitly authorized manual releases record any pending provider acceptance in their notes. The [documentation index](aikya/docs/indice.md) preserves previous plans
 and evidence; references to v7/v8 inside historical records describe their original
 snapshots, not Forge's current version.
 
