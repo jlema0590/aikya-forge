@@ -6,6 +6,14 @@ The inherited Harness v7/v8 changelog remains in
 
 ## Unreleased
 
+## v0.2.2 — 2026-12-11
+
+- Validate published PR tags against the actual source commit from the GitHub event,
+  while continuing to test the synthetic merge checkout. Require a full source SHA
+  in checkout history and retain strict default publication identity checks.
+- Cover PR merge/source identity with real Git regression fixtures; preserve
+  published v0.2.1 tags and assets while synchronizing its terminal correction.
+
 ## v0.2.1 — 2026-12-10
 
 - Fill the live terminal viewport instead of sizing the Forge workbench only to its

@@ -142,12 +142,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("action", choices=["check", "notes"])
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--base-ref", help="Validar incremento frente a rama main en PR")
+    parser.add_argument("--head-sha", help="Full PR source commit SHA from the trusted event; requires --base-ref")
     parser.add_argument("--output", type=Path, help="Guardar notas Markdown en una ruta indicada")
     parser.add_argument("--github-output", type=Path, help="Publicar salidas simples para GitHub Actions")
     args = parser.parse_args(argv)
     try:
         root = args.root.expanduser().resolve()
-        result = validate(root, base_ref=args.base_ref)
+        if args.head_sha is not None:
+            if args.action != "check" or not args.base_ref:
+                raise ReleaseError("--head-sha is only supported for check with --base-ref.")
+            if not re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", args.head_sha):
+                raise ReleaseError("--head-sha requires a full commit SHA from the PR event.")
+            run_git(root, "merge-base", "--is-ancestor", args.head_sha, "HEAD")
+        result = validate(root, head_sha=args.head_sha, base_ref=args.base_ref)
         if args.output:
             output = args.output.expanduser().resolve()
             if args.action != "notes":
