@@ -6,7 +6,7 @@
 
 Aikya Forge combina un núcleo Python y una terminal interactiva basada en Pi.
 Incorpora los comandos, las plantillas y los controles de Aikya en un repositorio
-con versionado independiente. Este código prepara la versión **0.2.1**; la
+con versionado independiente. Este código prepara la versión **0.2.2**; la
 [última release publicada](https://github.com/jlema0590/aikya-forge/releases/latest)
 está disponible con instaladores nativos.
 
@@ -188,7 +188,7 @@ Genera instaladores shell/PowerShell vinculados a sumas de comprobación y permi
 instalación/actualización explícitas, rollback conservado y desinstalación conservadora.
 
 ```sh
-python scripts/ci/build_terminal_bundle.py --version 0.2.1 --output ../forge-native-0.2.1 --fetch-components
+python scripts/ci/build_terminal_bundle.py --version 0.2.2 --output ../forge-native-0.2.2 --fetch-components
 ```
 
 El directorio de salida debe ser nuevo. La construcción descarga componentes públicos
@@ -242,7 +242,7 @@ examples/             Perfiles y documentación de ejemplo
 
 ## Versionado y compatibilidad
 
-`VERSION` y el paquete Pi están en **0.2.1**, tras la importación inicial 0.1.0. Las siguientes versiones de Forge
+`VERSION` y el paquete Pi están en **0.2.2**, tras la importación inicial 0.1.0. Las siguientes versiones de Forge
 seguirán versionado semántico independiente. El [changelog](CHANGELOG.md) registra
 los cambios de Forge; el [histórico heredado](aikya/docs/history/harness-CHANGELOG.md)
 conserva los cambios del Harness.

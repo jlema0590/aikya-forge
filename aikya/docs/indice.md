@@ -1,5 +1,8 @@
 # Document index
 
+- [bugs/2026-12-11-pr14-published-source-identity.md](bugs/2026-12-11-pr14-published-source-identity.md)
+- [plan/2026-12-11-pr14-source-identity.md](plan/2026-12-11-pr14-source-identity.md)
+
 - [bugs/2026-12-10-terminal-viewport-height.md](bugs/2026-12-10-terminal-viewport-height.md)
 
 - [validation/2026-12-03-first-release-exception.md](validation/2026-12-03-first-release-exception.md)

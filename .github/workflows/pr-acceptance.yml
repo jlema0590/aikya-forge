@@ -50,7 +50,8 @@ jobs:
       - name: Verify version and changelog against this PR base
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python scripts/ci/release_contract.py check --base-ref "$PR_BASE_SHA"
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/ci/release_contract.py check --base-ref "$PR_BASE_SHA" --head-sha "$PR_HEAD_SHA"
   python:
     needs: route
     if: needs.route.outputs.analyze == 'true'
